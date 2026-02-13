@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nudge - Legal</title>
+  <meta name="description" content="Access Nudge legal pages: Terms of Service and Privacy Policy." />
+  <style>
+    :root{
+      --bg:#0B0B0D;
+      --text:#FFFFFF;
+      --muted:#A1A1AA;
+      --card:#141418;
+      --border:#2A2A2E;
+      --accent:#156FED;
+      --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(21,111,237,.18), transparent 60%),
+        radial-gradient(700px 400px at 85% 20%, rgba(34,197,94,.08), transparent 60%),
+        var(--bg);
+    }
+
+    main{
+      min-height:100%;
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+
+    .wrap{
+      width:min(760px,100%);
+      text-align:center;
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size:clamp(1.8rem,2.8vw,2.4rem);
+      letter-spacing:-0.02em;
+    }
+
+    p{
+      margin:0 0 28px;
+      color:var(--muted);
+      font-size:1rem;
+    }
+
+    .cards{
+      display:grid;
+      gap:14px;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    }
+
+    .card{
+      display:block;
+      text-decoration:none;
+      color:var(--text);
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:20px 18px;
+      text-align:left;
+      transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-2px);
+      border-color:var(--accent);
+      box-shadow:0 14px 30px rgba(0,0,0,.3);
+    }
+
+    .card h2{
+      margin:0 0 6px;
+      font-size:1.05rem;
+    }
+
+    .card span{
+      color:var(--muted);
+      font-size:.94rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="wrap" aria-label="Legal links">
+      <h1>Nudge Legal</h1>
+      <p>Review our legal pages below.</p>
+      <div class="cards">
+        <a class="card" href="/terms" aria-label="Open Terms of Service">
+          <h2>Terms of Service</h2>
+          <span>Read the rules and conditions for using Nudge.</span>
+        </a>
+        <a class="card" href="/privacy" aria-label="Open Privacy Policy">
+          <h2>Privacy Policy</h2>
+          <span>See how we collect, use, and protect your data.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
