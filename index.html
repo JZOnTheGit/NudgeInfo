@@ -3,133 +3,388 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
   <title>Urge — Daily Discipline · Legal</title>
   <meta name="description" content="Terms of Service and Privacy Policy for Urge — Daily Discipline." />
   <style>
     :root{
-      --bg:#0B0B0D;
-      --text:#FFFFFF;
-      --muted:#A1A1AA;
-      --card:#141418;
-      --border:#2A2A2E;
-      --accent:#156FED;
-      --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      --bg:#000000;
+      --surface:#1c1c1e;
+      --surface-hover:#2c2c2e;
+      --text:#ffffff;
+      --label:#ebebf5;
+      --secondary:rgba(235,235,245,.6);
+      --tertiary:rgba(235,235,245,.35);
+      --separator:rgba(84,84,88,.48);
+      --blue:#0a84ff;
+      --blue-pressed:#409cff;
+      --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      --radius-lg:20px;
+      --radius-md:14px;
+      --radius-pill:999px;
     }
 
     *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family:var(--font);
-      color:var(--text);
-      background:
-        radial-gradient(900px 500px at 15% 10%, rgba(21,111,237,.18), transparent 60%),
-        radial-gradient(700px 400px at 85% 20%, rgba(34,197,94,.08), transparent 60%),
-        var(--bg);
+    html{scroll-behavior:smooth}
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .card{transition:none}
     }
 
+    body{
+      margin:0;
+      min-height:100dvh;
+      font-family:var(--font);
+      color:var(--text);
+      background:var(--bg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .top-accent{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      height:3px;
+      z-index:10;
+      background:linear-gradient(90deg, #0058d0 0%, var(--blue) 35%, #5ac8fa 100%);
+      pointer-events:none;
+    }
+
+    /* App-style edge word marks (Community / Tasks screens) */
+    .edge-words{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      overflow:hidden;
+    }
+    .edge-words__strip{
+      position:absolute;
+      top:0;
+      bottom:0;
+      width:clamp(52px,14vw,88px);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:clamp(1.25rem,4vh,2rem);
+      padding:clamp(12px,3vh,24px) 0;
+    }
+    .edge-words__strip--left{left:0;align-items:center}
+    .edge-words__strip--right{right:0;align-items:center}
+    .edge-words__strip span{
+      display:block;
+      font-size:clamp(9px,2.2vw,11px);
+      font-weight:700;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      color:rgba(255,255,255,.09);
+      writing-mode:vertical-rl;
+      text-orientation:mixed;
+      transform:rotate(180deg);
+      white-space:nowrap;
+      user-select:none;
+    }
+    .edge-words__strip--right span{transform:none}
+
     main{
-      min-height:100%;
-      display:grid;
-      place-items:center;
-      padding:24px;
+      position:relative;
+      z-index:1;
+      min-height:100dvh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:max(env(safe-area-inset-top),28px) clamp(20px,6vw,40px) max(env(safe-area-inset-bottom),28px);
     }
 
     .wrap{
-      width:min(760px,100%);
+      width:100%;
+      max-width:400px;
+    }
+
+    /* Hero — Profile / large-title rhythm */
+    .hero{
+      margin-bottom:28px;
+    }
+
+    .hero-top{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      gap:16px;
+    }
+
+    .logo-tile{
+      width:100px;
+      height:100px;
+      border-radius:24px;
+      background:var(--surface);
+      border:1px solid rgba(10,132,255,.35);
+      display:grid;
+      place-items:center;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.06) inset,
+        0 12px 40px rgba(0,0,0,.55),
+        0 0 48px -8px rgba(10,132,255,.45);
+    }
+    .logo-tile img{
+      width:70%;
+      height:70%;
+      object-fit:contain;
+      display:block;
+    }
+
+    .title-block{
+      width:100%;
+    }
+
+    .hero h1{
+      margin:0 0 6px;
+      font-size:clamp(2.25rem,8vw,2.75rem);
+      font-weight:700;
+      letter-spacing:-0.04em;
+      line-height:1.05;
+      background:linear-gradient(180deg,#fff 20%,rgba(180,210,255,.92) 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .badge-row{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      padding:5px 11px;
+      border-radius:var(--radius-pill);
+      font-size:12px;
+      font-weight:600;
+      letter-spacing:0.02em;
+    }
+    .pill--blue{
+      background:rgba(10,132,255,.18);
+      color:var(--blue);
+      border:1px solid rgba(10,132,255,.35);
+    }
+    .pill--muted{
+      background:rgba(118,118,128,.24);
+      color:var(--secondary);
+    }
+
+    .lede{
+      margin:0;
+      font-size:15px;
+      line-height:1.45;
+      color:var(--secondary);
+      max-width:34ch;
+      margin-left:auto;
+      margin-right:auto;
       text-align:center;
     }
 
-    h1{
-      margin:0 0 10px;
-      font-size:clamp(1.8rem,2.8vw,2.4rem);
-      letter-spacing:-0.02em;
+    /* List rows — analytics / settings style */
+    .section-label{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:12px;
+      font-weight:600;
+      color:var(--tertiary);
+      text-transform:uppercase;
+      letter-spacing:0.08em;
+      margin:0 0 12px 4px;
     }
-
-    .tagline{
-      margin:0 0 28px;
-      color:var(--muted);
-      font-size:1rem;
-    }
-
-    p{
-      margin:0 0 28px;
-      color:var(--muted);
-      font-size:1rem;
+    .section-label::before{
+      content:"";
+      width:6px;
+      height:6px;
+      border-radius:50%;
+      background:var(--blue);
+      box-shadow:0 0 12px rgba(10,132,255,.7);
     }
 
     .cards{
-      display:grid;
-      gap:14px;
-      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      display:flex;
+      flex-direction:column;
+      gap:10px;
     }
 
     .card{
-      display:block;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:17px 17px 17px 19px;
       text-decoration:none;
-      color:var(--text);
-      background:var(--card);
-      border:1px solid var(--border);
-      border-radius:14px;
-      padding:20px 18px;
-      text-align:left;
-      transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+      color:inherit;
+      background:var(--surface);
+      border:1px solid var(--separator);
+      border-radius:var(--radius-lg);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,.04) inset,
+        0 8px 32px rgba(0,0,0,.35);
+      transition:background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
     }
-
     .card:hover{
-      transform:translateY(-2px);
-      border-color:var(--accent);
-      box-shadow:0 14px 30px rgba(0,0,0,.3);
+      background:var(--surface-hover);
+      border-color:rgba(10,132,255,.35);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,.06) inset,
+        0 12px 40px rgba(0,0,0,.45),
+        0 0 0 1px rgba(10,132,255,.12);
+    }
+    .card:active{transform:scale(0.985)}
+    .card:focus-visible{
+      outline:2px solid var(--blue);
+      outline-offset:3px;
     }
 
-    .card h2{
-      margin:0 0 6px;
-      font-size:1.05rem;
+    .card-icon{
+      flex-shrink:0;
+      width:40px;
+      height:40px;
+      border-radius:10px;
+      background:rgba(10,132,255,.14);
+      display:grid;
+      place-items:center;
+      color:var(--blue);
+    }
+    .card-icon svg{width:21px;height:21px;stroke-width:1.75}
+
+    .card-body{
+      flex:1;
+      min-width:0;
+      text-align:left;
+    }
+    .card-body h2{
+      margin:0 0 3px;
+      font-size:17px;
+      font-weight:600;
+      letter-spacing:-0.02em;
+      color:var(--label);
+    }
+    .card-body p{
+      margin:0;
+      font-size:14px;
+      line-height:1.35;
+      color:var(--secondary);
     }
 
-    .card span{
-      color:var(--muted);
-      font-size:.94rem;
+    .card-chevron{
+      flex-shrink:0;
+      color:var(--tertiary);
+      opacity:.9;
     }
+    .card:hover .card-chevron{color:var(--secondary)}
 
+    /* Support — footer caption style */
     .support{
-      margin-top:24px;
-      padding-top:16px;
-      border-top:1px solid var(--border);
-      color:var(--muted);
-      font-size:.94rem;
+      margin-top:28px;
+      padding:18px 16px;
+      background:var(--surface);
+      border:1px solid var(--separator);
+      border-radius:var(--radius-lg);
+      text-align:center;
     }
-
+    .support p{
+      margin:0;
+      font-size:13px;
+      line-height:1.5;
+      color:var(--secondary);
+    }
+    .support strong{
+      font-weight:600;
+      color:var(--label);
+    }
     .support a{
-      color:var(--accent);
+      color:var(--blue);
       text-decoration:none;
+      font-weight:500;
     }
-
-    .support a:hover{
-      text-decoration:underline;
-    }
+    .support a:hover{text-decoration:underline}
   </style>
 </head>
 <body>
+  <div class="top-accent" aria-hidden="true"></div>
+  <div class="edge-words" aria-hidden="true">
+    <div class="edge-words__strip edge-words__strip--left">
+      <span>Discipline</span>
+      <span>Consistency</span>
+      <span>Momentum</span>
+      <span>Focus</span>
+      <span>Execute</span>
+      <span>Build</span>
+    </div>
+    <div class="edge-words__strip edge-words__strip--right">
+      <span>Progress</span>
+      <span>Compete</span>
+      <span>Rank up</span>
+      <span>Hustle</span>
+      <span>Discipline</span>
+      <span>Consistency</span>
+    </div>
+  </div>
+
   <main>
-    <section class="wrap" aria-label="Legal links">
-      <h1>Urge</h1>
-      <p class="tagline">Daily Discipline</p>
-      <p>Review our legal pages below.</p>
-      <div class="cards">
-        <a class="card" href="/terms" aria-label="Open Terms of Service">
-          <h2>Terms of Service</h2>
-          <span>Rules for using Urge, including social features and your content.</span>
+    <div class="wrap">
+      <header class="hero">
+        <div class="hero-top">
+          <div class="logo-tile">
+            <img src="NudgeIconWhite.png" alt="Urge app icon" width="96" height="96" />
+          </div>
+          <div class="title-block">
+            <h1>Urge</h1>
+            <div class="badge-row">
+              <span class="pill pill--blue">Daily Discipline</span>
+              <span class="pill pill--muted">Legal</span>
+            </div>
+            <p class="lede">Terms and privacy for the Urge app — same clarity as in the product.</p>
+          </div>
+        </div>
+      </header>
+
+      <p class="section-label">Documents</p>
+      <nav class="cards" aria-label="Legal documents">
+        <a class="card" href="terms.html">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+          </span>
+          <span class="card-body">
+            <h2>Terms of Service</h2>
+            <p>Rules for using Urge, social features, and your content.</p>
+          </span>
+          <span class="card-chevron" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </span>
         </a>
-        <a class="card" href="/privacy" aria-label="Open Privacy Policy">
-          <h2>Privacy Policy</h2>
-          <span>How we handle your data on your device, with Supabase, and your controls.</span>
+        <a class="card" href="privacy.html">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <span class="card-body">
+            <h2>Privacy Policy</h2>
+            <p>Data on your device, Supabase, and your controls.</p>
+          </span>
+          <span class="card-chevron" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </span>
         </a>
-      </div>
-      <div class="support" aria-label="Support contact">
-        Support: Jasstej Singh — <a href="mailto:jasstej.business.official@gmail.com">jasstej.business.official@gmail.com</a>
-      </div>
-    </section>
+      </nav>
+
+      <footer class="support">
+        <p><strong>Support</strong> — Jasstej Singh<br />
+        <a href="mailto:jasstej.business.official@gmail.com">jasstej.business.official@gmail.com</a></p>
+      </footer>
+    </div>
   </main>
 </body>
 </html>

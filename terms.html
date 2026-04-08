@@ -5,117 +5,132 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Urge — Terms of Service</title>
   <meta name="description" content="Terms of Service for Urge — Daily Discipline." />
+  <meta name="theme-color" content="#000000" />
 
   <style>
     :root{
-      --bg:#0B0B0D;
-      --card:#141418;
-      --text:#FFFFFF;
-      --muted:#A1A1AA;
-      --border:#2A2A2E;
-      --accent:#156FED;
-
-      --max: 860px;
-      --radius: 18px;
-      --shadow: 0 18px 60px rgba(0,0,0,.45);
-      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --bg:#000000;
+      --surface:#1c1c1e;
+      --surface-hover:#2c2c2e;
+      --label:#ebebf5;
+      --muted:rgba(235,235,245,.55);
+      --separator:rgba(84,84,88,.48);
+      --blue:#0a84ff;
+      --max:720px;
+      --radius:20px;
+      --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     }
 
     *{box-sizing:border-box}
-    html,body{height:100%}
+    html,body{min-height:100%}
     body{
       margin:0;
       font-family:var(--font);
-      color:var(--text);
-      background:
-        radial-gradient(900px 500px at 15% 10%, rgba(21,111,237,.18), transparent 60%),
-        var(--bg);
+      color:#fff;
+      background:var(--bg);
       line-height:1.55;
+      -webkit-font-smoothing:antialiased;
     }
 
-    a{color:var(--accent); text-decoration:none}
+    .top-accent{
+      position:fixed;
+      top:0;left:0;right:0;
+      height:3px;
+      z-index:10;
+      background:linear-gradient(90deg,#0058d0 0%,var(--blue) 35%,#5ac8fa 100%);
+      pointer-events:none;
+    }
+
+    .edge-words{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .edge-words__strip{
+      position:absolute;top:0;bottom:0;width:clamp(48px,12vw,80px);
+      display:flex;flex-direction:column;justify-content:center;
+      gap:clamp(1.25rem,4vh,2rem);
+      padding:clamp(12px,3vh,24px) 0;
+    }
+    .edge-words__strip--left{left:0;align-items:center}
+    .edge-words__strip--right{right:0;align-items:center}
+    .edge-words__strip span{
+      display:block;font-size:clamp(9px,2vw,11px);font-weight:700;letter-spacing:.22em;
+      text-transform:uppercase;color:rgba(255,255,255,.09);
+      writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);
+      white-space:nowrap;user-select:none;
+    }
+    .edge-words__strip--right span{transform:none}
+
+    a{color:var(--blue);text-decoration:none}
     a:hover{text-decoration:underline}
 
     .wrap{
+      position:relative;
+      z-index:1;
       max-width:var(--max);
       margin:0 auto;
-      padding:48px 18px 60px;
+      padding:max(env(safe-area-inset-top),36px) clamp(18px,4vw,24px) 56px;
     }
 
-    .top-nav{
-      margin-bottom:14px;
-    }
+    .top-nav{margin-bottom:18px}
 
     .back-link{
       display:inline-flex;
       align-items:center;
       gap:8px;
-      padding:8px 12px;
+      padding:10px 14px;
       border-radius:999px;
-      border:1px solid var(--border);
-      background:rgba(255,255,255,.04);
-      color:var(--text);
-      text-decoration:none;
-      font-size:14px;
-      transition:border-color .2s ease, background .2s ease, transform .2s ease;
+      border:1px solid var(--separator);
+      background:var(--surface);
+      color:var(--label);
+      font-size:15px;
+      font-weight:500;
+      transition:border-color .2s,background .2s;
     }
-
     .back-link:hover{
-      border-color:var(--accent);
-      background:rgba(21,111,237,.12);
-      transform:translateY(-1px);
+      border-color:rgba(10,132,255,.45);
+      background:var(--surface-hover);
       text-decoration:none;
     }
 
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      margin-bottom:10px;
-    }
+    header{margin-bottom:22px}
+
+    .brand{display:flex;align-items:center;gap:14px;margin-bottom:12px}
 
     .logo{
-      width:44px; height:44px;
+      width:48px;height:48px;
       border-radius:14px;
-      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.02));
-      border:1px solid var(--border);
-      box-shadow:0 10px 30px rgba(0,0,0,.35);
+      background:var(--surface);
+      border:1px solid var(--separator);
+      box-shadow:0 0 24px -4px rgba(10,132,255,.35);
       display:grid;
       place-items:center;
-      font-weight:800;
-      letter-spacing:.08em;
-      color:var(--text);
-      user-select:none;
     }
     .logo img{
-      width:100%;
-      height:100%;
+      width:72%;height:72%;
       object-fit:contain;
-      border-radius:inherit;
       display:block;
-      padding:6px;
     }
+
+    .brand-title{font-weight:700;font-size:17px;color:var(--label);letter-spacing:-.02em}
+    .brand-sub{font-size:13px;color:var(--muted);margin-top:2px}
 
     h1{
-      font-size: clamp(28px, 3.2vw, 42px);
-      margin:10px 0 6px;
-      letter-spacing:-.02em;
+      font-size:clamp(1.75rem,5vw,2.25rem);
+      font-weight:700;
+      margin:8px 0 8px;
+      letter-spacing:-.03em;
+      background:linear-gradient(180deg,#fff 15%,rgba(180,210,255,.88) 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
     }
 
-    .sub{
-      color:var(--muted);
-      margin:0;
-      font-size:15px;
-    }
+    .sub{color:var(--muted);margin:0;font-size:15px;line-height:1.45}
 
     .card{
-      background:rgba(20,20,24,.78);
-      border:1px solid var(--border);
+      background:var(--surface);
+      border:1px solid var(--separator);
       border-radius:var(--radius);
-      padding:26px 22px;
-      box-shadow:var(--shadow);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      padding:24px 22px;
+      box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 16px 48px rgba(0,0,0,.4);
     }
 
     .meta{
@@ -124,29 +139,32 @@
       gap:10px;
       margin:18px 0 0;
       color:var(--muted);
-      font-size:14px;
+      font-size:13px;
     }
 
     .pill{
-      padding:6px 10px;
+      padding:6px 11px;
       border-radius:999px;
-      border:1px solid var(--border);
-      background:rgba(255,255,255,.04);
+      border:1px solid var(--separator);
+      background:rgba(118,118,128,.18);
+      color:var(--label);
     }
 
     h2{
-      margin:24px 0 10px;
-      font-size:18px;
-      letter-spacing:-.01em;
+      margin:22px 0 10px;
+      font-size:17px;
+      font-weight:600;
+      letter-spacing:-.02em;
+      color:var(--label);
     }
 
-    p{margin:0 0 12px}
-    ul{margin:0 0 14px 18px; padding:0}
-    li{margin:6px 0}
+    p{margin:0 0 12px;color:rgba(235,235,245,.85)}
+    ul{margin:0 0 14px 18px;padding:0}
+    li{margin:6px 0;color:rgba(235,235,245,.85)}
 
     .divider{
       height:1px;
-      background:var(--border);
+      background:var(--separator);
       margin:18px 0;
     }
 
@@ -158,28 +176,37 @@
     }
 
     .callout{
-      border-left:3px solid var(--accent);
-      padding:10px 12px;
-      border-radius:12px;
-      background:rgba(21,111,237,.08);
-      border:1px solid rgba(21,111,237,.25);
+      border-left:3px solid var(--blue);
+      padding:12px 14px;
+      border-radius:14px;
+      background:rgba(10,132,255,.1);
+      border:1px solid rgba(10,132,255,.28);
       margin:14px 0;
-      color:var(--text);
+      color:rgba(235,235,245,.95);
     }
   </style>
 </head>
 
 <body>
+  <div class="top-accent" aria-hidden="true"></div>
+  <div class="edge-words" aria-hidden="true">
+    <div class="edge-words__strip edge-words__strip--left">
+      <span>Discipline</span><span>Consistency</span><span>Momentum</span><span>Focus</span>
+    </div>
+    <div class="edge-words__strip edge-words__strip--right">
+      <span>Progress</span><span>Execute</span><span>Build</span><span>Hustle</span>
+    </div>
+  </div>
   <div class="wrap">
     <div class="top-nav">
-      <a class="back-link" href="/" aria-label="Back to home">&larr; Back to Home</a>
+      <a class="back-link" href="index.html" aria-label="Back to home">&larr; Back to Home</a>
     </div>
     <header>
       <div class="brand">
-        <div class="logo"><img src="/NudgeIconWhite.png" alt="Urge logo" /></div>
+        <div class="logo"><img src="NudgeIconWhite.png" alt="Urge logo" /></div>
         <div>
-          <div style="font-weight:700;">Urge</div>
-          <div class="sub">Daily Discipline</div>
+          <div class="brand-title">Urge</div>
+          <div class="brand-sub">Daily Discipline</div>
         </div>
       </div>
       <h1>Terms of Service</h1>
@@ -188,7 +215,7 @@
 
     <main class="card">
       <div class="meta">
-        <span class="pill"><strong>Effective:</strong> <span id="effective-date">2026-04-07</span></span>
+        <span class="pill"><strong>Effective:</strong> <span id="effective-date">2026-04-08</span></span>
         <span class="pill"><strong>Support:</strong> <a href="mailto:jasstej.business.official@gmail.com">jasstej.business.official@gmail.com</a></span>
         <span class="pill"><strong>Owner:</strong> Jasstej Singh</span>
       </div>
@@ -196,22 +223,23 @@
       <div class="divider"></div>
 
       <h2>1) The service</h2>
-      <p><strong>Urge</strong> (“we,” “us”) provides a mobile application for daily discipline, habits, and motivation, including optional <strong>social features</strong> such as text posts, likes, follows, and reporting. Core functionality may use local storage on your device; social and account features use our backend (including <strong>Supabase</strong>) as described in our Privacy Policy.</p>
+      <p><strong>Urge</strong> (“we,” “us”) provides a mobile application for daily discipline, habits, streaks, tasks, quotes, and motivation. Core data may be stored <strong>on your device</strong>. Optional <strong>iCloud</strong> sync via CloudKit may apply when you enable it, under Apple’s terms. Optional <strong>social features</strong> (posts, likes, follows, profiles, and related tools) use our configured backend, including <strong>Supabase</strong>, as described in our Privacy Policy.</p>
 
       <h2>2) Your account &amp; data</h2>
-      <p>You are responsible for your account credentials and for activity under your account. Where the app offers it, you may <strong>delete all of your data</strong>, including information on your device and data stored with our service (such as Supabase), subject to any legal or security retention described in our Privacy Policy.</p>
+      <p>You are responsible for your account and for activity under it. <strong>Sign in with Apple</strong> and Apple’s services are subject to Apple’s terms; session data may be stored locally as described in the Privacy Policy. Where the app offers it, you may <strong>delete your data</strong> or your account—including local data, Supabase-held data, and related processing—subject to Apple’s rules for iCloud/CloudKit and any legal or security retention described in the Privacy Policy.</p>
 
       <h2>3) Posts, visibility &amp; content</h2>
-      <p>You may create text posts with visibility settings such as <strong>public</strong>, <strong>private</strong> (visible only to you), or <strong>friends only</strong> (or similar). You are responsible for content you post. You may <strong>delete your own posts</strong> where the app provides that ability. You grant us the rights reasonably necessary to host, display, and operate social features according to your chosen visibility.</p>
+      <p>You may create text posts with visibility settings such as <strong>public</strong>, <strong>private</strong> (visible only to you), or <strong>friends</strong> (or similar). You are responsible for content you post. You may <strong>delete your own posts</strong> where the app provides that ability. You grant us the rights reasonably necessary to host, display, measure views and engagement in the product, and operate social features according to your chosen visibility.</p>
 
-      <h2>4) Social interactions</h2>
-      <p>You may <strong>follow</strong> and <strong>unfollow</strong> users, <strong>like</strong> posts, and use other social tools as offered. You agree not to harass, impersonate, or abuse others, and not to use the service to distribute unlawful or harmful content.</p>
+      <h2>4) Social interactions &amp; in-product analytics</h2>
+      <p>You may <strong>follow</strong> and <strong>unfollow</strong> users, <strong>like</strong> posts, and use other social tools as offered. Eligible accounts may see <strong>creator analytics</strong> (for example Pro) derived from product events such as views and likes, as described in the Privacy Policy—not third-party ad tracking.</p>
+      <p>You agree not to harass, impersonate, or abuse others, and not to use the service to distribute unlawful or harmful content.</p>
 
-      <h2>5) Reporting</h2>
-      <p>You may <strong>report</strong> content or users when the app provides reporting tools. Reports may be handled so that the reported user does not see your identity (<strong>anonymous</strong> from their perspective), while we may process report data internally for safety and enforcement.</p>
+      <h2>5) Reporting &amp; moderation</h2>
+      <p>You may <strong>report</strong> profiles or posts when the app provides reporting tools. Reports may include the types of information described in the Privacy Policy (such as report details, identifiers, content previews, and technical context) for moderation only. The reported user may not see your identity where the app is designed for anonymous reporting.</p>
 
       <h2>6) Subscriptions</h2>
-      <p>Urge may offer optional auto-renewable subscriptions. Payment is processed by <strong>Apple</strong> via the App Store.</p>
+      <p>Urge may offer optional auto-renewable subscriptions (for example <strong>Pro</strong>). Purchases and subscription status are handled by <strong>Apple</strong> via the App Store and <strong>StoreKit</strong>; the app uses that status to unlock features. Apple’s terms and privacy policy apply to payment data.</p>
 
       <div class="callout">
         <strong>Free trial:</strong> Plans may include a <strong>free trial</strong> when offered. Trial availability and pricing vary by region and are shown in the app and on the App Store.
@@ -232,10 +260,13 @@
       <h2>9) Acceptable use</h2>
       <p>You agree not to misuse Urge, including attempting to interfere with the service, circumvent access controls, manipulate leaderboards or social systems, scrape data without permission, or use the app in violation of law or third-party rights.</p>
 
-      <h2>10) Limitation of liability</h2>
+      <h2>10) Apple services (iCloud, Game Center)</h2>
+      <p>Optional <strong>iCloud</strong> / <strong>CloudKit</strong> sync and device backup are subject to your Apple ID and Apple’s terms. If you use <strong>Game Center</strong>, streak-related scores may be submitted to Apple leaderboards under Apple’s policies.</p>
+
+      <h2>11) Limitation of liability</h2>
       <p>To the maximum extent permitted by law, Urge and its operators are not liable for indirect, incidental, special, consequential, or punitive damages arising from your use of the app. Some jurisdictions do not allow certain limitations; in those cases, our liability is limited to the fullest extent allowed by law.</p>
 
-      <h2>11) Contact</h2>
+      <h2>12) Contact</h2>
       <p>For questions about these Terms, contact Jasstej Singh at <a href="mailto:jasstej.business.official@gmail.com">jasstej.business.official@gmail.com</a>.</p>
 
       <div class="divider"></div>

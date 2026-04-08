@@ -5,130 +5,141 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Urge — Privacy Policy</title>
   <meta name="description" content="Privacy Policy for Urge — Daily Discipline." />
+  <meta name="theme-color" content="#000000" />
 
   <style>
     :root{
-      --bg:#0B0B0D;
-      --card:#141418;
-      --text:#FFFFFF;
-      --muted:#A1A1AA;
-      --border:#2A2A2E;
-      --accent:#156FED;
-      --success:#22C55E;
-
-      --max: 860px;
-      --radius: 18px;
-      --shadow: 0 18px 60px rgba(0,0,0,.45);
-      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --bg:#000000;
+      --surface:#1c1c1e;
+      --surface-hover:#2c2c2e;
+      --label:#ebebf5;
+      --muted:rgba(235,235,245,.55);
+      --separator:rgba(84,84,88,.48);
+      --blue:#0a84ff;
+      --max:720px;
+      --radius:20px;
+      --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     }
 
     *{box-sizing:border-box}
-    html,body{height:100%}
+    html,body{min-height:100%}
     body{
       margin:0;
       font-family:var(--font);
-      color:var(--text);
-      background:
-        radial-gradient(900px 500px at 15% 10%, rgba(21,111,237,.18), transparent 60%),
-        radial-gradient(700px 400px at 85% 20%, rgba(34,197,94,.08), transparent 60%),
-        var(--bg);
+      color:#fff;
+      background:var(--bg);
       line-height:1.55;
+      -webkit-font-smoothing:antialiased;
     }
 
-    a{color:var(--accent); text-decoration:none}
+    .top-accent{
+      position:fixed;
+      top:0;left:0;right:0;
+      height:3px;
+      z-index:10;
+      background:linear-gradient(90deg,#0058d0 0%,var(--blue) 35%,#5ac8fa 100%);
+      pointer-events:none;
+    }
+
+    .edge-words{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .edge-words__strip{
+      position:absolute;top:0;bottom:0;width:clamp(48px,12vw,80px);
+      display:flex;flex-direction:column;justify-content:center;
+      gap:clamp(1.25rem,4vh,2rem);
+      padding:clamp(12px,3vh,24px) 0;
+    }
+    .edge-words__strip--left{left:0;align-items:center}
+    .edge-words__strip--right{right:0;align-items:center}
+    .edge-words__strip span{
+      display:block;font-size:clamp(9px,2vw,11px);font-weight:700;letter-spacing:.22em;
+      text-transform:uppercase;color:rgba(255,255,255,.09);
+      writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);
+      white-space:nowrap;user-select:none;
+    }
+    .edge-words__strip--right span{transform:none}
+
+    a{color:var(--blue);text-decoration:none}
     a:hover{text-decoration:underline}
+
     code{
-      background:rgba(255,255,255,.06);
-      border:1px solid var(--border);
+      background:rgba(118,118,128,.25);
+      border:1px solid var(--separator);
       padding:.15rem .35rem;
-      border-radius:10px;
-      font-size:.95em;
+      border-radius:8px;
+      font-size:.92em;
+      color:var(--label);
     }
 
     .wrap{
+      position:relative;
+      z-index:1;
       max-width:var(--max);
       margin:0 auto;
-      padding:48px 18px 60px;
+      padding:max(env(safe-area-inset-top),36px) clamp(18px,4vw,24px) 56px;
     }
 
-    .top-nav{
-      margin-bottom:14px;
-    }
+    .top-nav{margin-bottom:18px}
 
     .back-link{
       display:inline-flex;
       align-items:center;
       gap:8px;
-      padding:8px 12px;
+      padding:10px 14px;
       border-radius:999px;
-      border:1px solid var(--border);
-      background:rgba(255,255,255,.04);
-      color:var(--text);
-      text-decoration:none;
-      font-size:14px;
-      transition:border-color .2s ease, background .2s ease, transform .2s ease;
+      border:1px solid var(--separator);
+      background:var(--surface);
+      color:var(--label);
+      font-size:15px;
+      font-weight:500;
+      transition:border-color .2s,background .2s;
     }
-
     .back-link:hover{
-      border-color:var(--accent);
-      background:rgba(21,111,237,.12);
-      transform:translateY(-1px);
+      border-color:rgba(10,132,255,.45);
+      background:var(--surface-hover);
       text-decoration:none;
     }
 
-    header{
-      margin-bottom:18px;
-    }
+    header{margin-bottom:22px}
 
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      margin-bottom:10px;
-    }
+    .brand{display:flex;align-items:center;gap:14px;margin-bottom:12px}
 
     .logo{
-      width:44px; height:44px;
+      width:48px;height:48px;
       border-radius:14px;
-      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.02));
-      border:1px solid var(--border);
-      box-shadow:0 10px 30px rgba(0,0,0,.35);
+      background:var(--surface);
+      border:1px solid var(--separator);
+      box-shadow:0 0 24px -4px rgba(10,132,255,.35);
       display:grid;
       place-items:center;
-      font-weight:800;
-      letter-spacing:.08em;
-      color:var(--text);
-      user-select:none;
     }
     .logo img{
-      width:100%;
-      height:100%;
+      width:72%;height:72%;
       object-fit:contain;
-      border-radius:inherit;
       display:block;
-      padding:6px;
     }
+
+    .brand-title{font-weight:700;font-size:17px;color:var(--label);letter-spacing:-.02em}
+    .brand-sub{font-size:13px;color:var(--muted);margin-top:2px}
 
     h1{
-      font-size: clamp(28px, 3.2vw, 42px);
-      margin:10px 0 6px;
-      letter-spacing:-.02em;
+      font-size:clamp(1.75rem,5vw,2.25rem);
+      font-weight:700;
+      margin:8px 0 8px;
+      letter-spacing:-.03em;
+      background:linear-gradient(180deg,#fff 15%,rgba(180,210,255,.88) 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
     }
 
-    .sub{
-      color:var(--muted);
-      margin:0;
-      font-size:15px;
-    }
+    .sub{color:var(--muted);margin:0;font-size:15px;line-height:1.45}
 
     .card{
-      background:rgba(20,20,24,.78);
-      border:1px solid var(--border);
+      background:var(--surface);
+      border:1px solid var(--separator);
       border-radius:var(--radius);
-      padding:26px 22px;
-      box-shadow:var(--shadow);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      padding:24px 22px;
+      box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 16px 48px rgba(0,0,0,.4);
     }
 
     .meta{
@@ -137,29 +148,32 @@
       gap:10px;
       margin:18px 0 0;
       color:var(--muted);
-      font-size:14px;
+      font-size:13px;
     }
 
     .pill{
-      padding:6px 10px;
+      padding:6px 11px;
       border-radius:999px;
-      border:1px solid var(--border);
-      background:rgba(255,255,255,.04);
+      border:1px solid var(--separator);
+      background:rgba(118,118,128,.18);
+      color:var(--label);
     }
 
     h2{
-      margin:24px 0 10px;
-      font-size:18px;
-      letter-spacing:-.01em;
+      margin:22px 0 10px;
+      font-size:17px;
+      font-weight:600;
+      letter-spacing:-.02em;
+      color:var(--label);
     }
 
-    p{margin:0 0 12px}
-    ul{margin:0 0 14px 18px; padding:0}
-    li{margin:6px 0}
+    p{margin:0 0 12px;color:rgba(235,235,245,.85)}
+    ul{margin:0 0 14px 18px;padding:0}
+    li{margin:6px 0;color:rgba(235,235,245,.85)}
 
     .divider{
       height:1px;
-      background:var(--border);
+      background:var(--separator);
       margin:18px 0;
     }
 
@@ -171,28 +185,37 @@
     }
 
     .note{
-      border-left:3px solid var(--accent);
-      padding:10px 12px;
-      border-radius:12px;
-      background:rgba(21,111,237,.08);
-      border:1px solid rgba(21,111,237,.25);
+      border-left:3px solid var(--blue);
+      padding:12px 14px;
+      border-radius:14px;
+      background:rgba(10,132,255,.1);
+      border:1px solid rgba(10,132,255,.28);
       margin:14px 0;
-      color:var(--text);
+      color:rgba(235,235,245,.95);
     }
   </style>
 </head>
 
 <body>
+  <div class="top-accent" aria-hidden="true"></div>
+  <div class="edge-words" aria-hidden="true">
+    <div class="edge-words__strip edge-words__strip--left">
+      <span>Discipline</span><span>Consistency</span><span>Momentum</span><span>Focus</span>
+    </div>
+    <div class="edge-words__strip edge-words__strip--right">
+      <span>Progress</span><span>Execute</span><span>Build</span><span>Hustle</span>
+    </div>
+  </div>
   <div class="wrap">
     <div class="top-nav">
-      <a class="back-link" href="/" aria-label="Back to home">&larr; Back to Home</a>
+      <a class="back-link" href="index.html" aria-label="Back to home">&larr; Back to Home</a>
     </div>
     <header>
       <div class="brand">
-        <div class="logo"><img src="/NudgeIconWhite.png" alt="Urge logo" /></div>
+        <div class="logo"><img src="NudgeIconWhite.png" alt="Urge logo" /></div>
         <div>
-          <div style="font-weight:700;">Urge</div>
-          <div class="sub">Daily Discipline</div>
+          <div class="brand-title">Urge</div>
+          <div class="brand-sub">Daily Discipline</div>
         </div>
       </div>
       <h1>Privacy Policy</h1>
@@ -201,7 +224,7 @@
 
     <main class="card">
       <div class="meta">
-        <span class="pill"><strong>Effective:</strong> <span id="effective-date">2026-04-07</span></span>
+        <span class="pill"><strong>Effective:</strong> <span id="effective-date">2026-04-08</span></span>
         <span class="pill"><strong>Contact:</strong> <a href="mailto:jasstej.business.official@gmail.com">jasstej.business.official@gmail.com</a></span>
         <span class="pill"><strong>Owner:</strong> Jasstej Singh</span>
       </div>
@@ -209,56 +232,65 @@
       <div class="divider"></div>
 
       <h2>1) What Urge is</h2>
-      <p><strong>Urge</strong> (“we,” “us”) is a mobile app for daily discipline, habits, and motivation. It stores some information on your device and uses <strong>Supabase</strong> (hosted database and authentication services) to power accounts, social features, and synced data as described below.</p>
+      <p><strong>Urge</strong> (“we,” “us”) is a mobile app for daily discipline, habits, and motivation. Much of your data stays <strong>on your device</strong>. If you enable optional sync, data may be stored in <strong>iCloud</strong> via CloudKit under Apple’s terms. If you use <strong>social or posting</strong> features, we also process data through <strong>Supabase</strong> (hosted backend: authentication, database, storage, and related services we configure). This policy describes each layer.</p>
 
-      <h2>2) Information we collect</h2>
-      <p>Depending on how you use the app, we may process:</p>
+      <h2>2) Data on your device (local)</h2>
+      <p>The app stores information locally to run Urge, including:</p>
       <ul>
-        <li><strong>Account &amp; profile:</strong> Information you provide when you sign up or set up your profile (for example, display name or email, as implemented in the app).</li>
-        <li><strong>On-device data:</strong> Preferences, local state, and content the app keeps on your device for performance and offline use.</li>
-        <li><strong>Social &amp; Supabase data:</strong> Data you create or generate when using social features, stored in Supabase, such as:
-          <ul>
-            <li>Text posts you create, with visibility you choose: <strong>public</strong>, <strong>private</strong> (only you), or <strong>friends only</strong> (or equivalent “connections” visibility).</li>
-            <li><strong>Likes</strong> on posts.</li>
-            <li><strong>Follow</strong> and <strong>unfollow</strong> relationships between users.</li>
-            <li><strong>Reports</strong> you submit about content or users. Reports may be processed in a way that does not reveal your identity to the reported user (<strong>anonymous reporting</strong> from their perspective), while we may still need to store technical metadata internally to operate safety features and prevent abuse.</li>
-          </ul>
-        </li>
-        <li><strong>Diagnostics &amp; technical data:</strong> Standard app and server logs (for example, error reporting, security, and abuse prevention) as typical for Supabase-backed apps.</li>
+        <li><strong>Account &amp; profile:</strong> Display name, onboarding state, habit and streak data, task completion history, liked and seen quotes, daily state, optional tasks, and custom nudges.</li>
+        <li><strong>Settings:</strong> Notification preferences (times, quiet hours, sounds), quote categories, themes and icons, accessibility and text scale, hard mode, streak freezes, Pro badge preference, and—when you use social features—<strong>cached</strong> public profile fields such as handle, bio, and avatar URL.</li>
+        <li><strong>Session storage:</strong> Social sign-in session data may be kept in UserDefaults (or equivalent local storage). This is <strong>not</strong> your full Apple account; Sign in with Apple is handled by Apple, and the app uses tokens with our backend as described below.</li>
       </ul>
 
-      <h2>3) How we use your information</h2>
-      <p>We use this information to provide and improve Urge: authentication, syncing your data, showing posts according to visibility rules, likes, follows, moderation and reports, customer support, security, and legal compliance.</p>
+      <h2>3) Sign in with Apple &amp; Supabase Auth</h2>
+      <p>When you use <strong>Sign in with Apple</strong>, Apple performs sign-in. The app exchanges tokens with <strong>Supabase Auth</strong> so you receive a user identifier and session for features that require an account. We do not receive your Apple password.</p>
 
-      <h2>4) Social features</h2>
-      <p>You control visibility for posts where the app offers <strong>public</strong>, <strong>private</strong>, or <strong>friends-only</strong> options. You can <strong>delete your own posts</strong> where the app provides that control. You can <strong>follow</strong> and <strong>unfollow</strong> other users. You can <strong>like</strong> posts. You may <strong>report</strong> content or users; we handle reports under our policies and may take action without disclosing reporter identity to the subject of a report.</p>
+      <h2>4) Optional iCloud backup &amp; CloudKit sync</h2>
+      <p>If you turn on <strong>sync</strong> (where available), an <strong>encrypted</strong> snapshot of the same broad categories of local data—such as profile-related fields, streaks, completions, likes, seen quotes, and tasks—may be stored in your <strong>iCloud</strong> via <strong>CloudKit</strong>. That processing is governed by <strong>Apple’s iCloud terms</strong> and your Apple ID settings, in addition to how the app is built. Optional <strong>iCloud backup</strong> of the app may also apply based on your device backup settings.</p>
 
-      <h2>5) Supabase</h2>
-      <p>We use <strong>Supabase</strong> as our backend for authentication, database storage, and related services. Data stored in Supabase is subject to Supabase’s infrastructure and security practices, in addition to how we configure access rules in the app. For more on Supabase, see <a href="https://supabase.com/privacy" rel="noopener noreferrer">Supabase’s privacy information</a>.</p>
+      <h2>5) Social &amp; backend (Supabase)—only if you use social / posting</h2>
+      <p>If you do <strong>not</strong> use social or posting, the backend data below generally does not apply beyond what Supabase Auth requires for sign-in, if you sign in at all. If you <strong>do</strong> use social features, we process the following categories through Supabase (and services we connect to it), for example:</p>
+      <ul>
+        <li><strong>Public profile:</strong> Handle, display name, bio, avatar image URL (the file may be stored in Supabase Storage), follower and following counts, account deactivation state, and optional <strong>Elite</strong> visibility for Pro subscribers where the app provides it.</li>
+        <li><strong>Posts:</strong> Text, visibility (<strong>public</strong>, <strong>friends</strong>, or <strong>private</strong>), timestamps, and engagement counters.</li>
+        <li><strong>Likes:</strong> Which user liked which post.</li>
+        <li><strong>Relationships:</strong> Follow and unfollow between accounts.</li>
+        <li><strong>View events:</strong> Data about views of posts or feeds to power feed ordering and in-app analytics.</li>
+      </ul>
+      <p>Supabase’s infrastructure and security practices apply to data hosted there. See <a href="https://supabase.com/privacy" rel="noopener noreferrer">Supabase’s privacy information</a>.</p>
 
-      <h2>6) Game Center</h2>
-      <p>If you use leaderboards or related Apple features, Urge may integrate with <strong>Apple Game Center</strong>. Game Center handles your gaming identity under Apple’s policies. We do not store your Apple credentials.</p>
+      <h2>6) Creator analytics (e.g. Pro)</h2>
+      <p>For eligible accounts (such as <strong>Pro</strong>), the app may show <strong>creator analytics</strong>: aggregated metrics derived from the events above (for example, views and likes over time windows). These are based on data already collected for operating the social product—not separate advertising profiles.</p>
 
-      <h2>7) Subscriptions &amp; payments</h2>
-      <p>If you purchase a subscription, payment is processed by <strong>Apple</strong> via the App Store. We do not receive or store your full payment card details.</p>
+      <h2>7) Safety &amp; moderation (reporting)</h2>
+      <p>If you report a profile or post, the app may send information to our review pipeline (for example, stored in Supabase or an ingest service we operate) such as: report type, reasons, optional free-text detail, identifiers for the reported user or post, a short text preview of the reported content where needed for review, and context such as <strong>app version, build, device model, and platform</strong>. This processing is for <strong>moderation and safety</strong>, not for advertising. Reports may be handled so the reported user does not see your identity (<strong>anonymous</strong> from their perspective) where the app is designed that way.</p>
 
-      <h2>8) Notifications</h2>
-      <p>If enabled, Urge may send notifications (for example, reminders or social activity), according to your settings and platform permissions.</p>
+      <h2>8) Subscriptions</h2>
+      <p>Purchases and subscription status are processed by <strong>Apple</strong> via the App Store and <strong>StoreKit</strong>. The app uses that status to unlock Pro features. Apple’s privacy policy and terms apply to payment data; we do not receive your full payment card number.</p>
 
-      <h2>9) Data sharing</h2>
-      <p>We do not sell your personal information. We share data with service providers needed to run the app (such as Supabase and, where applicable, Apple). We may disclose information if required by law or to protect safety and integrity of the service.</p>
+      <h2>9) Game Center (optional)</h2>
+      <p>If you enable it, <strong>streak-related scores</strong> may be submitted to <strong>Apple Game Center</strong> leaderboards. Game Center is governed by Apple’s terms and policies.</p>
 
-      <h2>10) Security</h2>
-      <p>We use reasonable technical and organizational measures appropriate to the service. No method of transmission or storage is 100% secure; you help protect your account by using a strong password and keeping your device secure.</p>
+      <h2>10) Analytics &amp; what we don’t bundle for ads</h2>
+      <p>In-app screens and Supabase-backed metrics (such as feed or creator analytics described above) are the main analytics story tied to product features. We do <strong>not</strong> rely on separate third-party analytics SDKs (such as Firebase Analytics, Crashlytics, or Mixpanel) in the app <strong>as of this writing</strong>; if we add such services later, we will update this policy.</p>
 
-      <h2>11) Your choices &amp; deleting your data</h2>
-      <p>Urge is designed so you can manage your presence in the app, including deleting posts and adjusting social settings where available.</p>
-      <p>You may have the ability to <strong>delete all of your data</strong>—both data stored on your device and data held in <strong>Supabase</strong>—through in-app controls (for example, a full account or data deletion flow). When you use that feature, we work to remove or anonymize your information as described in the app, subject to limited retention where the law requires or for legitimate security and backup practices.</p>
+      <h2>11) Notifications</h2>
+      <p>If you allow notifications, Urge may send them according to your <strong>notification settings</strong> (times, quiet hours, etc.) and system permissions—for example reminders, streak or task prompts, or social activity where applicable.</p>
 
-      <h2>12) Changes to this policy</h2>
-      <p>We may update this Privacy Policy from time to time. We will update the effective date at the top of this page when we do.</p>
+      <h2>12) How we use and share data</h2>
+      <p>We use the information above to run Urge: habits and discipline features, optional sync, authentication, social features, analytics shown in the app, moderation, support, security, and legal compliance. We <strong>do not sell</strong> your personal information. We share data with service providers needed to operate the app (such as Supabase and Apple). We may disclose information if required by law or to protect the safety and integrity of the service.</p>
 
-      <h2>13) Contact</h2>
+      <h2>13) Security</h2>
+      <p>We use reasonable technical and organizational measures suited to the service. No method of storage or transmission is perfectly secure; protect your device, Apple ID, and account access.</p>
+
+      <h2>14) Your choices &amp; deleting your data</h2>
+      <p>You can manage many settings in the app (notifications, themes, social visibility, deleting posts, follow/unfollow, etc.) where those controls exist.</p>
+      <p>Where the app provides it, you may <strong>delete your data</strong>—including local data, data in Supabase tied to your account, and settings consistent with the deletion flow—including use of in-app <strong>delete all data</strong> or account deletion features. iCloud/CloudKit data is subject to Apple’s controls and your sync/backup settings. Retention may be limited where the law requires or for legitimate security and backup practices as described in the app.</p>
+
+      <h2>15) Changes to this policy</h2>
+      <p>We may update this Privacy Policy from time to time. We will update the effective date at the top when we do.</p>
+
+      <h2>16) Contact</h2>
       <p>If you have questions about this policy, contact Jasstej Singh at <a href="mailto:jasstej.business.official@gmail.com">jasstej.business.official@gmail.com</a>.</p>
 
       <div class="divider"></div>
